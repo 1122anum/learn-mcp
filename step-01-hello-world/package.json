@@ -6,12 +6,17 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "typecheck": "wrangler types && tsc",
+    "typecheck": "wrangler types && tsc && tsc -p test",
     "test": "vitest run"
   },
   "devDependencies": {
     "@types/node": "26.6.11",
     "typescript": "7.0.2",
     "wrangler": "4.169.1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.3.1",
+    "agents": "0.34.1",
+    "zod": "4.6.7"
   }
 }
