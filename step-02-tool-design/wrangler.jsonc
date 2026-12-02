@@ -1,0 +1,22 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-02",
+	"main": "src/index.ts",
+	// The day this step was created. No nodejs_compat flag: Node.js
+	// compatibility is on by default for dates from 2026-08-04.
+	"compatibility_date": "2026-12-02",
+	// Keeps request logs in the Cloudflare dashboard, useful when a client can't connect.
+	"observability": {
+		"enabled": true
+	},
+	// The notes store. Every copy of the Worker reads the same namespace, so a
+	// note saved by one request is there for the next, whichever copy answers it.
+	// Replace the placeholder with the id printed by:
+	//   npx wrangler kv namespace create NOTES
+	"kv_namespaces": [
+		{
+			"binding": "NOTES",
+			"id": "4c82eb68dc1448cc8f5380e2b2d5a6f3"
+		}
+	]
+}
